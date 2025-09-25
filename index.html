@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PetMarket — Tienda para Mascotas</title>
+    <meta name="description" content="Tienda de productos para mascotas: perros, gatos, aves y más." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="#" aria-label="Inicio">🐾 PetMarket</a>
+
+        <nav class="filters" aria-label="Filtrar por categoría">
+          <button class="filter-btn active" data-filter="todos">Todos</button>
+          <button class="filter-btn" data-filter="perros">Perros</button>
+          <button class="filter-btn" data-filter="gatos">Gatos</button>
+          <button class="filter-btn" data-filter="aves">Aves</button>
+          <button class="filter-btn" data-filter="accesorios">Accesorios</button>
+        </nav>
+
+        <button id="openCartBtn" class="cart-btn" aria-label="Abrir carrito">
+          🛒 <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-inner">
+          <h1>Todo para tu mejor amigo</h1>
+          <p>Encuentra alimento, juguetes y accesorios para perros, gatos y más.</p>
+          <a href="#productos" class="cta">Comprar ahora</a>
+        </div>
+      </section>
+
+      <section id="productos" class="productos container" aria-live="polite">
+        <h2>Productos destacados</h2>
+        <div id="productsGrid" class="grid"></div>
+      </section>
+    </main>
+
+    <aside id="cartDrawer" class="cart-drawer" aria-hidden="true" aria-labelledby="cartTitle" role="dialog">
+      <div class="cart-panel">
+        <header class="cart-header">
+          <h2 id="cartTitle">Tu carrito</h2>
+          <button id="closeCartBtn" class="icon-btn" aria-label="Cerrar carrito">✖</button>
+        </header>
+        <div id="cartItems" class="cart-items"></div>
+        <footer class="cart-footer">
+          <div class="totals">
+            <span>Total</span>
+            <div class="totals-amounts">
+              <strong id="cartTotalCop">$0</strong>
+              <small id="cartTotalUsd" class="muted">($0)</small>
+            </div>
+          </div>
+          <button id="checkoutBtn" class="checkout-btn">Finalizar compra</button>
+        </footer>
+      </div>
+      <div id="cartBackdrop" class="backdrop" tabindex="-1"></div>
+    </aside>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>PetMarket</strong>
+          <p>Calidad y cariño para tus mascotas.</p>
+        </div>
+        <div>
+          <strong>Contacto</strong>
+          <p>WhatsApp: <a href="https://wa.me/573138627485" target="_blank" rel="noopener">+57 313 8627485</a></p>
+          <p>Correo: hola@petmarket.example</p>
+        </div>
+        <div>
+          <strong>Horario</strong>
+          <p>Lun–Vie: 9:00–19:00</p>
+          <p>Sáb: 10:00–14:00</p>
+        </div>
+      </div>
+      <div class="container legal">© <span id="year"></span> PetMarket</div>
+    </footer>
+
+    <!-- Lightbox para imágenes -->
+    <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Vista de imagen">
+      <button id="lightboxClose" class="lightbox-close" aria-label="Cerrar">✖</button>
+      <button id="lightboxPrev" class="lightbox-nav prev" aria-label="Anterior">‹</button>
+      <img id="lightboxImg" alt="Imagen de producto" />
+      <button id="lightboxNext" class="lightbox-nav next" aria-label="Siguiente">›</button>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="enhancements.js"></script>
+  </body>
+  </html>
+
